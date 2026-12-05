@@ -74,6 +74,7 @@ class SingleRecipeWidget extends Widget_Base {
         $id       = absint($settings['recipe_id'] ?? 0);
 
         if (!$id) {
+            $this->editor_placeholder(__('Choose the recipe this post is about, under Recipe in the widget settings.', 'plugixa-recipe'));
             return;
         }
 
@@ -82,9 +83,27 @@ class SingleRecipeWidget extends Widget_Base {
             'reviews' => 'yes' === ($settings['reviews'] ?? 'yes') ? 'yes' : 'no',
         ]);
 
+        if ('' === trim($html)) {
+            $this->editor_placeholder(__('This recipe is not published, so the page shows nothing here. Publish it or choose another one.', 'plugixa-recipe'));
+            return;
+        }
+
         // Late-escaped through the plugin's central allowlist (Core\Security\Kses). It keeps
         // every element and attribute the recipe template emits - ReaderToolsTest and
         // RecipeEmbedTest compare a recipe before and after it.
         echo wp_kses($html, plugixa_recipe_allowed_html());
+    }
+
+    /**
+     * In Elementor's editor an empty widget was an invisible strip: say what it needs.
+     * On the live page it still prints nothing.
+     */
+    private function editor_placeholder(string $message): void {
+        $plugin = \Elementor\Plugin::$instance;
+        if (!$plugin || (!$plugin->editor->is_edit_mode() && !$plugin->preview->is_preview_mode())) {
+            return;
+        }
+        $pxr_placeholder_message = $message;
+        include plugixa_recipe_template('editor-placeholder.php');
     }
 }

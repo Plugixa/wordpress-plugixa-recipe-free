@@ -97,18 +97,18 @@ $slider_id = $unique_id . '-slider';
                 <?php endforeach; ?>
             </div>
 
-            <?php if ( $show_arrows ) : ?>
-                <!-- Swiper Navigation (built-in module) -->
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-button-next"></div>
-            <?php endif; ?>
-
             <?php if ( $show_pagination ) : ?>
                 <!-- Swiper Pagination (built-in module) -->
                 <div class="swiper-pagination"></div>
             <?php endif; ?>
 
         </div>
+
+        <?php if ( $show_arrows ) : ?>
+            <!-- Swiper Navigation: outside the clipped .swiper, in the container's gutter, so an arrow never covers a card. -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        <?php endif; ?>
 
     <?php else : ?>
         <p class="pxr-custom-empty pxr:text-center pxr:py-12 pxr:opacity-60">

@@ -19,6 +19,13 @@ final class Strings {
     public static function all(): array {
         return [
             'views' => __('Views', 'plugixa-recipe'),
+            'vw_dark_mode' => __('Dark mode', 'plugixa-recipe'),
+            'vw_dark_off' => __('Off', 'plugixa-recipe'),
+            'vw_dark_on' => __('On', 'plugixa-recipe'),
+            'vw_dark_auto' => __('Follow device', 'plugixa-recipe'),
+            'vw_dark_hint' => __('Applies to listings that use this view. The default view also colours the recipe pages and the category and cuisine pages.', 'plugixa-recipe'),
+            'vw_edit_light' => __('Light colours', 'plugixa-recipe'),
+            'vw_edit_dark' => __('Dark colours', 'plugixa-recipe'),
         ];
     }
 }

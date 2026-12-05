@@ -88,8 +88,10 @@ defined( 'ABSPATH' ) || exit;
                 </div>
             </div>
         <?php else : ?>
-            <div class="pxr:p-6 pxr:text-center">
-                <p class="pxr:text-base pxr:opacity-60" style="color: var(--pxr-text-color, #374151);">
+            <!-- No ratings: one quiet line, not a tall empty panel above the badges. -->
+            <div class="pxr-custom-single__rating-empty pxr:flex pxr:items-center pxr:gap-3 pxr:px-6 pxr:py-4">
+                <span class="pxr:flex pxr:gap-0.5"><?php for ( $empty_star = 0; $empty_star < 5; $empty_star++ ) : ?><svg class="pxr-custom-star pxr-custom-star--empty pxr:w-4 pxr:h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><?php endfor; ?></span>
+                <p class="pxr-custom-single__rating-empty-text pxr:m-0 pxr:text-sm">
                     <?php esc_html_e( 'No ratings yet', 'plugixa-recipe' ); ?>
                 </p>
             </div>

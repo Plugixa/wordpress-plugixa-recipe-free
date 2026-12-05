@@ -30,22 +30,20 @@ include plugixa_recipe_template( 'single/vars.php' );
 ?>
 
 <div id="<?php echo esc_attr( $unique_id ); ?>"
-     class="pxr-custom-single pxr:mx-auto"
+     class="<?php echo esc_attr( trim( 'pxr-custom-single pxr:mx-auto ' . $dark_root_class ) ); ?>"
      style="<?php echo esc_attr( $css_vars_style ); ?>"
+     <?php if ( 'auto' === $dark_mode_state ) : ?>data-pxr-dark-mode="auto"<?php endif; ?>
      data-pxr-recipe-id="<?php echo esc_attr( $recipe_id ); ?>">
 
-    <!-- Hero Section -->
+    <!-- Hero: the photo beside what the recipe is. -->
     <header class="pxr-custom-single__hero pxr:mb-8">
         <?php if ( $image_url ) : ?>
-            <!-- Two-Column Hero Grid: Image Left + Content Right -->
             <div class="pxr-custom-single__hero-grid">
 
-                <!-- LEFT COLUMN: Image -->
                 <div class="pxr-custom-single__hero-image-col">
                     <?php include plugixa_recipe_template( 'single/hero-image.php' ); ?>
                 </div>
 
-                <!-- RIGHT COLUMN: All info + ingredients -->
                 <div class="pxr-custom-single__hero-content-col">
                     <?php
                     include plugixa_recipe_template( 'single/categories.php' );
@@ -55,17 +53,11 @@ include plugixa_recipe_template( 'single/vars.php' );
                     include plugixa_recipe_template( 'single/info-grid.php' );
                     $share_with_pinterest = true;
                     include plugixa_recipe_template( 'single/actions.php' );
-                    $servings_input_prefix = 'pxr-servings-input-';
-                    include plugixa_recipe_template( 'single/servings.php' );
-                    $ingredients_block_class = '';
-                    include plugixa_recipe_template( 'single/ingredients.php' );
                     ?>
-                </div><!-- /.pxr-custom-single__hero-content-col -->
+                </div>
 
-            </div><!-- /.pxr-custom-single__hero-grid -->
-
+            </div>
         <?php else : ?>
-            <!-- No-image fallback: single-column layout -->
             <?php
             include plugixa_recipe_template( 'single/categories.php' );
             include plugixa_recipe_template( 'single/title.php' );
@@ -75,17 +67,32 @@ include plugixa_recipe_template( 'single/vars.php' );
             // Nothing to pin without the photo.
             $share_with_pinterest = false;
             include plugixa_recipe_template( 'single/actions.php' );
-            $servings_input_prefix = 'pxr-servings-input-noimg-';
-            include plugixa_recipe_template( 'single/servings.php' );
-            $ingredients_block_class = 'pxr:mb-6';
-            include plugixa_recipe_template( 'single/ingredients.php' );
             ?>
         <?php endif; ?>
     </header>
 
-    <?php include plugixa_recipe_template( 'single/instructions.php' ); ?>
+    <!--
+        Cooking: the ingredients in a column that stays in view beside the method. They sat
+        under the photo's neighbour, and a long list left a tall empty block under the photo.
+    -->
+    <div class="pxr-custom-single__cook">
+        <aside class="pxr-custom-single__cook-aside">
+            <?php
+            $servings_input_prefix = $image_url ? 'pxr-servings-input-' : 'pxr-servings-input-noimg-';
+            include plugixa_recipe_template( 'single/servings.php' );
+            $ingredients_block_class = '';
+            include plugixa_recipe_template( 'single/ingredients.php' );
+            // The label fills the column the method leaves empty; the column stops being sticky then (custom.css).
+            include plugixa_recipe_template( 'single/nutrition.php' );
+            ?>
+        </aside>
 
-    <?php include plugixa_recipe_template( 'single/extras.php' ); ?>
+        <div class="pxr-custom-single__cook-main">
+            <?php include plugixa_recipe_template( 'single/instructions.php' ); ?>
+
+            <?php include plugixa_recipe_template( 'single/extras.php' ); ?>
+        </div>
+    </div>
 
     <?php
     /**
@@ -103,7 +110,6 @@ include plugixa_recipe_template( 'single/vars.php' );
     <?php
     include plugixa_recipe_template( 'single/video.php' );
     include plugixa_recipe_template( 'single/gallery.php' );
-    include plugixa_recipe_template( 'single/nutrition.php' );
     ?>
 
     <?php

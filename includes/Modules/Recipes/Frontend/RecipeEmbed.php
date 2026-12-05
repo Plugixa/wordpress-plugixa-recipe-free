@@ -10,6 +10,7 @@ namespace PlugixaRecipe\Modules\Recipes\Frontend;
 use PlugixaRecipe\Modules\Recipes\RenderedRecipes;
 use PlugixaRecipe\Modules\Recipes\Services\RecipePresenter;
 use PlugixaRecipe\Modules\Views\Services\CssVars;
+use PlugixaRecipe\Modules\Views\Services\DarkMode;
 
 defined('ABSPATH') || exit;
 
@@ -88,7 +89,11 @@ final class RecipeEmbed {
         self::$drawn[$id] = (self::$drawn[$id] ?? 0) + 1;
         $first            = 1 === self::$drawn[$id];
 
-        $css_vars_style = (new CssVars())->build_css_vars($view_config);
+        $dark_mode_state = DarkMode::state($view_config);
+        if (DarkMode::AUTO === $dark_mode_state) {
+            \PlugixaRecipe\Core\Frontend\Assets::auto_dark_mode();
+        }
+        $css_vars_style  = (new CssVars())->build_css_vars($view_config, [], $dark_mode_state);
         $unique_id      = 'pxr-embed-' . $id . ($first ? '' : '-' . self::$drawn[$id]);
         // The post has its own h1.
         $title_level = 2;
@@ -127,6 +132,12 @@ final class RecipeEmbed {
 
         RenderedRecipes::add(array_map(static fn(object $recipe): int => (int) $recipe->id, $recipes));
         wp_enqueue_style('plugixa-recipe-frontend', PLUGIXA_RECIPE_URL . 'assets/frontend/build/css/frontend.css', [], PLUGIXA_RECIPE_VERSION);
+
+        // The default view's colours and light / dark, as on the recipes it links to. No
+        // script on this path: its colours come from the palette alone, in auto mode too.
+        $palette         = SingleView::palette();
+        $dark_mode_state = $palette['state'];
+        $css_vars_style  = $palette['style'];
 
         ob_start();
         include plugixa_recipe_template('roundup.php');

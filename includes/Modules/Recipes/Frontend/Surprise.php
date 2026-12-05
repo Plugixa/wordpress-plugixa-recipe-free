@@ -42,10 +42,17 @@ final class Surprise {
 
         wp_enqueue_style('plugixa-recipe-frontend', PLUGIXA_RECIPE_URL . 'assets/frontend/build/css/frontend.css', [], PLUGIXA_RECIPE_VERSION);
 
+        // The default view's colours and light / dark: the button is the title colour with the
+        // card colour on it, so it inverts with the palette instead of a fixed dark grey.
+        $palette = SingleView::palette();
+
         // nofollow: a crawler following it would index a different recipe at this address each time.
         return sprintf(
-            '<a class="pxr-jump__link pxr-surprise" href="%s" rel="nofollow">%s</a>',
+            '<a class="%s" href="%s" rel="nofollow" style="%s"%s>%s</a>',
+            esc_attr(trim('pxr-jump__link pxr-surprise ' . $palette['class'])),
             esc_url(add_query_arg(self::ARG, '1', home_url('/'))),
+            esc_attr($palette['style']),
+            $palette['auto'] ? ' data-pxr-dark-mode="auto"' : '',
             esc_html($label)
         );
     }

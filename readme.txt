@@ -4,7 +4,7 @@ Tags: recipe, recipes, recipe card, nutrition, schema
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,15 @@ WordPress oEmbed provider list: https://developer.wordpress.org/advanced-adminis
 
 == Changelog ==
 
+= 1.5.2 =
+* New: dark mode is Off, On or Follow device in each view, and the recipe page, embedded recipes, round-ups, category and cuisine pages, account pages and widgets now follow it too. In Follow device mode you can set the light and the dark colours.
+* Changed: on the recipe page the ingredients sit in a column beside the method, with the nutrition label under them. On a phone the label comes after the method.
+* Changed: the recipe block shows a saved shortcode exactly as it was saved. Its own count, view and categories no longer apply on top of it.
+* Changed: the Elementor recipe widget says what it needs in the editor when no recipe is chosen, or when the chosen one is not published.
+* Fixed: badge, link and button colours made from the star and accent colours were hard to read. They now use darker or lighter shades of the same colour.
+* Fixed: the recipe slider's arrows did not move the slider when slides had different heights, and clashed with Elementor's own slider.
+* Fixed: "Nutrition Facts" was shown twice above the label.
+
 = 1.5.1 =
 * Maintenance release: no change to the free features.
 
@@ -339,6 +348,9 @@ WordPress oEmbed provider list: https://developer.wordpress.org/advanced-adminis
 * REST API and developer hooks
 
 == Upgrade Notice ==
+
+= 1.5.2 =
+Dark mode now covers every recipe page and can follow the device. The nutrition label moves under the ingredients.
 
 = 1.5.1 =
 Maintenance release. Nothing changes in the free features.

@@ -15,6 +15,7 @@ use PlugixaRecipe\Core\Frontend\Templates;
 use PlugixaRecipe\Modules\Recipes\RenderedRecipes;
 use PlugixaRecipe\Modules\Recipes\Repositories\SinglePageRepository;
 use PlugixaRecipe\Modules\Views\Services\CssVars;
+use PlugixaRecipe\Modules\Views\Services\DarkMode;
 
 /**
  * SinglePage Class - Handles the single recipe frontend page.
@@ -112,7 +113,11 @@ class SinglePage {
 
         // Build template data
         $view_config = $this->view->config();
-        $css_vars_style = (new CssVars())->build_css_vars($view_config);
+        $dark_mode_state = DarkMode::state($view_config);
+        if (DarkMode::AUTO === $dark_mode_state) {
+            \PlugixaRecipe\Core\Frontend\Assets::auto_dark_mode();
+        }
+        $css_vars_style = (new CssVars())->build_css_vars($view_config, [], $dark_mode_state);
         $unique_id = 'pxr-single-' . $recipe_id;
 
         // Use a wrapper template that calls get_header/get_footer
@@ -120,6 +125,7 @@ class SinglePage {
             'recipe'        => $recipe,
             'view_config'   => $view_config,
             'css_vars_style' => $css_vars_style,
+            'dark_mode_state' => $dark_mode_state,
             'unique_id'     => $unique_id,
         ];
 

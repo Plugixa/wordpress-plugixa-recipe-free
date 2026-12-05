@@ -527,7 +527,9 @@
     var SINGLE_SLIDE_EFFECTS = ['fade', 'cube', 'flip', 'cards', 'creative'];
 
     function initSliders() {
-        if (typeof Swiper === 'undefined') return;
+        // Our copy, saved when it loaded: Elementor's Swiper 8 can take the global name.
+        var Slider = window.PlugixaRecipeSwiper || window.Swiper;
+        if (typeof Slider === 'undefined') return;
 
         document.querySelectorAll('.pxr-custom-slider').forEach(function (el) {
             var d = el.dataset;
@@ -585,9 +587,12 @@
 
             // Navigation (built-in module)
             if (d.pxrArrows === 'true') {
+                // The arrows sit beside the slider, in its container's gutter
+                // (a child theme's copy of an older view still has them inside).
+                var navHost = el.closest('.pxr-custom-slider-container') || el;
                 config.navigation = {
-                    nextEl: el.querySelector('.swiper-button-next'),
-                    prevEl: el.querySelector('.swiper-button-prev'),
+                    nextEl: navHost.querySelector('.swiper-button-next'),
+                    prevEl: navHost.querySelector('.swiper-button-prev'),
                 };
             }
 
@@ -630,7 +635,7 @@
                 config.freeMode = { enabled: true };
             }
 
-            new Swiper(el, config);
+            new Slider(el, config);
         });
     }
 

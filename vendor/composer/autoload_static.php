@@ -195,6 +195,7 @@ class ComposerStaticInit7b692e56ed75fd27ccf6f12f3113a393
         'PlugixaRecipe\\Modules\\Views\\Repositories\\ViewRepository' => __DIR__ . '/../..' . '/includes/Modules/Views/Repositories/ViewRepository.php',
         'PlugixaRecipe\\Modules\\Views\\Schema' => __DIR__ . '/../..' . '/includes/Modules/Views/Schema.php',
         'PlugixaRecipe\\Modules\\Views\\Services\\CssVars' => __DIR__ . '/../..' . '/includes/Modules/Views/Services/CssVars.php',
+        'PlugixaRecipe\\Modules\\Views\\Services\\DarkMode' => __DIR__ . '/../..' . '/includes/Modules/Views/Services/DarkMode.php',
         'PlugixaRecipe\\Modules\\Views\\Services\\ViewConfig' => __DIR__ . '/../..' . '/includes/Modules/Views/Services/ViewConfig.php',
         'PlugixaRecipe\\Modules\\Views\\Services\\ViewService' => __DIR__ . '/../..' . '/includes/Modules/Views/Services/ViewService.php',
         'PlugixaRecipe\\Modules\\Views\\Strings' => __DIR__ . '/../..' . '/includes/Modules/Views/Strings.php',

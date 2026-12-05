@@ -13,6 +13,7 @@ use PlugixaRecipe\Core\Frontend\Assets;
 use PlugixaRecipe\Modules\Recipes\RenderedRecipes;
 use PlugixaRecipe\Modules\Shortcodes\Repositories\ListingRepository;
 use PlugixaRecipe\Modules\Views\Services\CssVars;
+use PlugixaRecipe\Modules\Views\Services\DarkMode;
 use PlugixaRecipe\Modules\Views\Services\ViewConfig;
 
 /**
@@ -204,20 +205,14 @@ class ListingShortcode {
             );
         }
 
-        // Determine dark mode BEFORE building CSS vars (so colors can be swapped)
-        $dark_mode_state = 'disabled';
-        $sc_dark = $config['darkMode'] ?? $config['dark_mode'] ?? null;
-        if ($sc_dark !== null && $sc_dark !== 'false' && $sc_dark !== false) {
-            $dark_mode_state = $this->views->resolve_dark_mode_state($sc_dark);
-        }
-        if ($dark_mode_state === 'disabled' && !empty($view_config['dark_mode'])) {
-            $dark_mode_state = $this->views->resolve_dark_mode_state($view_config['dark_mode']);
-        }
-        if ($dark_mode_state === 'disabled' && !empty($view_config['darkMode']['enabled'])) {
-            $dark_mode_state = 'enabled';
-        }
+        // Determine dark mode BEFORE building CSS vars (so colors can be swapped). The
+        // listing's own attribute wins; otherwise the view decides, as on every recipe page.
+        $dark_mode_state = DarkMode::state($view_config, $config['darkMode'] ?? $config['dark_mode'] ?? null);
         $dark_mode = ($dark_mode_state === 'enabled');
         $dark_mode_auto = ($dark_mode_state === 'auto');
+        if ($dark_mode_auto) {
+            Assets::auto_dark_mode();
+        }
 
         // Build CSS variables (dark mode state determines which colors to use)
         $css_vars = $this->css->build_css_vars($view_config, $config, $dark_mode_state);

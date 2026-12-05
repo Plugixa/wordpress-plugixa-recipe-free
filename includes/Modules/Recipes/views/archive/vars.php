@@ -20,6 +20,9 @@ $total_pages  = $data['total_pages'] ?? 1;
 $total        = $data['total'] ?? 0;
 $archive_base = $data['archive_base'] ?? 'recipe-category';
 $view_config  = $data['view_config'] ?? [];
+$archive_css_vars   = (string) ( $data['css_vars_style'] ?? '' );
+$dark_mode_state    = (string) ( $data['dark_mode_state'] ?? 'disabled' );
+$dark_root_class    = 'enabled' === $dark_mode_state ? 'pxr-dark' : '';
 
 
 $type_label = $archive_type === 'category'

@@ -2,7 +2,9 @@
 /**
  * A round-up: a numbered list of recipes, each a summary that links to the recipe's page.
  *
- * @var array<int, object> $recipes Presented recipes (Services\RecipePresenter).
+ * @var array<int, object> $recipes         Presented recipes (Services\RecipePresenter).
+ * @var string             $css_vars_style  The default view's --pxr-* colours.
+ * @var string             $dark_mode_state 'disabled', 'enabled' or 'auto' (Views\Services\DarkMode).
  *
  * @package PlugixaRecipe
  */
@@ -13,7 +15,9 @@ if ( empty( $recipes ) ) {
     return;
 }
 ?>
-<ol class="pxr-roundup pxr-recipes-wrapper">
+<ol class="<?php echo esc_attr( 'pxr-roundup pxr-recipes-wrapper' . ( 'enabled' === ( $dark_mode_state ?? '' ) ? ' pxr-dark' : '' ) ); ?>"
+    style="<?php echo esc_attr( $css_vars_style ?? '' ); ?>"
+    <?php if ( 'auto' === ( $dark_mode_state ?? '' ) ) : ?>data-pxr-dark-mode="auto"<?php endif; ?>>
     <?php foreach ( $recipes as $plugixa_recipe_number => $plugixa_recipe_item ) : ?>
         <?php
         $plugixa_recipe_summary = wp_trim_words( wp_strip_all_tags( (string) ( $plugixa_recipe_item->excerpt ?: $plugixa_recipe_item->description ) ), 40 );

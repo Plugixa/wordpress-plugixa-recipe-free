@@ -15,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- Nutrition Facts -->
 <?php if ( $show_nutrition && $nutrition ) : ?>
     <section class="pxr-custom-single__nutrition pxr:mb-8" aria-labelledby="pxr-nutrition-heading-<?php echo esc_attr( $unique_id ); ?>">
-        <h2 id="pxr-nutrition-heading-<?php echo esc_attr( $unique_id ); ?>"
-            class="pxr-custom-single__section-title pxr:text-xl pxr:font-bold pxr:mb-4 pxr:pb-2 pxr:border-b">
+        <?php // The label prints "Nutrition Facts" as its own title: this heading is for the page outline only. ?>
+        <h2 id="pxr-nutrition-heading-<?php echo esc_attr( $unique_id ); ?>" class="screen-reader-text">
             <?php esc_html_e( 'Nutrition Facts', 'plugixa-recipe' ); ?>
         </h2>
         <?php include plugixa_recipe_template( 'nutrition-label.php' ); ?>

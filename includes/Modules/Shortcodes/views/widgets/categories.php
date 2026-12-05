@@ -25,8 +25,9 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- template-scope render variables, not global-namespace pollution.
 ?>
 
+<?php $plugixa_recipe_palette = \PlugixaRecipe\Modules\Recipes\Frontend\SingleView::palette(); // The default view's colours and light / dark. ?>
 <div id="<?php echo esc_attr( $unique_id ); ?>"
-     class="pxr-widget pxr-widget-taxonomy pxr-widget-taxonomy--<?php echo esc_attr( $type ); ?> pxr-widget-taxonomy--<?php echo esc_attr( $style ); ?>">
+     class="pxr-widget pxr-widget-taxonomy pxr-widget-taxonomy--<?php echo esc_attr( $type ); ?> pxr-widget-taxonomy--<?php echo esc_attr( $style ); ?> <?php echo esc_attr( $plugixa_recipe_palette['class'] ); ?>" style="<?php echo esc_attr( $plugixa_recipe_palette['style'] ); ?>"<?php if ( $plugixa_recipe_palette['auto'] ) : ?> data-pxr-dark-mode="auto"<?php endif; ?>>
 
     <?php if ( $title ) : ?>
         <h3 class="pxr-widget__title"><?php echo esc_html( $title ); ?></h3>

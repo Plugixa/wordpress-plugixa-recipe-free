@@ -118,8 +118,11 @@ class RecipeBlock {
     public function render_callback(array $attributes): string {
         $shortcode_atts = [];
 
+        // A saved shortcode is drawn as it was saved, as the block's sidebar says. The block's
+        // own View, categories and count used to be sent on top of it - the count always, as it
+        // defaults to 12 - so a saved "6 desserts" listing showed 12.
         if (!empty($attributes['shortcodeId'])) {
-            $shortcode_atts['id'] = (int) $attributes['shortcodeId'];
+            return (new ListingShortcode())->render_recipes(['id' => (int) $attributes['shortcodeId']]);
         }
 
         if (!empty($attributes['viewId'])) {

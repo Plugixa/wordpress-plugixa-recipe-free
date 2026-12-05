@@ -6,7 +6,10 @@
 namespace PlugixaRecipe\Modules\Recipes\Frontend;
 
 use PlugixaRecipe\Modules\Recipes\Repositories\SinglePageRepository;
+use PlugixaRecipe\Core\Frontend\Assets;
 use PlugixaRecipe\Modules\Recipes\Services\RecipePresenter;
+use PlugixaRecipe\Modules\Views\Services\CssVars;
+use PlugixaRecipe\Modules\Views\Services\DarkMode;
 
 defined('ABSPATH') || exit;
 
@@ -125,5 +128,40 @@ final class SingleView {
         }
 
         return [];
+    }
+
+    /** @var array{state: string, class: string, style: string, auto: bool}|null */
+    private static ?array $palette = null;
+
+    /**
+     * The default view's colours and light / dark, for a page that draws recipe parts
+     * without a view of its own (the account pages, the submission form, a round-up). Once
+     * per request. A view prints, on its root:
+     *   class="... <class>"  style="<style>"  and data-pxr-dark-mode="auto" when <auto>.
+     *
+     * @return array{state: string, class: string, style: string, auto: bool}
+     */
+    public static function palette(): array {
+        if (null === self::$palette) {
+            $config = (new self())->config();
+            $state  = DarkMode::state($config);
+            self::$palette = [
+                'state' => $state,
+                'class' => DarkMode::root_class($state),
+                'style' => (new CssVars())->build_css_vars($config, [], $state),
+                'auto'  => DarkMode::AUTO === $state,
+            ];
+        }
+
+        if (self::$palette['auto']) {
+            Assets::auto_dark_mode();
+        }
+
+        return self::$palette;
+    }
+
+    /** For tests that change the default view inside one request. */
+    public static function forget_palette(): void {
+        self::$palette = null;
     }
 }

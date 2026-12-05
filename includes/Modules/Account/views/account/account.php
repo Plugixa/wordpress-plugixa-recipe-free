@@ -43,7 +43,8 @@ if ( empty( $plugixa_recipe_tabs ) ) {
 
 $plugixa_recipe_first = (string) array_key_first( $plugixa_recipe_tabs );
 ?>
-<div class="pxr-account-tabs pxr-recipes-wrapper" data-pxr-account-tabs>
+<?php $plugixa_recipe_palette = \PlugixaRecipe\Modules\Recipes\Frontend\SingleView::palette(); // The default view's colours and light / dark. ?>
+<div class="<?php echo esc_attr( trim( 'pxr-account-tabs pxr-recipes-wrapper ' . $plugixa_recipe_palette['class'] ) ); ?>" style="<?php echo esc_attr( $plugixa_recipe_palette['style'] ); ?>"<?php if ( $plugixa_recipe_palette['auto'] ) : ?> data-pxr-dark-mode="auto"<?php endif; ?> data-pxr-account-tabs>
     <div class="pxr-account-tabs__list" role="tablist" aria-label="<?php esc_attr_e( 'Your account', 'plugixa-recipe' ); ?>">
         <?php foreach ( $plugixa_recipe_tabs as $plugixa_recipe_key => $plugixa_recipe_tab ) : ?>
             <button type="button" role="tab" class="pxr-account-tabs__tab"

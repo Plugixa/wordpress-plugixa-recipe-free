@@ -35,7 +35,9 @@ if ( ! $archive_term ) {
 }
 ?>
 
-<div class="pxr-archive">
+<div class="<?php echo esc_attr( trim( 'pxr-archive ' . $dark_root_class ) ); ?>"
+     style="<?php echo esc_attr( $archive_css_vars ); ?>"
+     <?php if ( 'auto' === $dark_mode_state ) : ?>data-pxr-dark-mode="auto"<?php endif; ?>>
 
     <!-- Archive Header -->
     <?php include plugixa_recipe_template( 'archive/header.php' ); ?>

@@ -75,13 +75,13 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
 }
 ?>
 
-<div class="pxr-custom-nutrition-label pxr:border-2 pxr:border-black pxr:p-2 pxr:max-w-xs pxr:font-sans"
-     style="border-color: var(--pxr-nutrition-border-color, #000); max-width: var(--pxr-nutrition-max-width, 280px);"
+<div class="pxr-custom-nutrition-label pxr:border-2 pxr:p-2 pxr:max-w-xs pxr:font-sans"
+     style="border-color: var(--pxr-nutrition-border-color, currentColor); max-width: var(--pxr-nutrition-max-width, 280px);"
      role="region"
      aria-label="<?php esc_attr_e( 'Nutrition Facts', 'plugixa-recipe' ); ?>">
 
     <!-- Header -->
-    <div class="pxr-custom-nutrition-label__header pxr:pb-1 pxr:mb-1" style="border-bottom: 1px solid #000;">
+    <div class="pxr-custom-nutrition-label__header pxr:pb-1 pxr:mb-1" style="border-bottom: 1px solid currentColor;">
         <h3 class="pxr-custom-nutrition-label__title pxr:text-2xl pxr:font-extrabold pxr:leading-none pxr:m-0 pxr:tracking-tight"
             style="font-size: var(--pxr-nutrition-title-size, 2rem);">
             <?php esc_html_e( 'Nutrition Facts', 'plugixa-recipe' ); ?>
@@ -99,18 +99,18 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
 
     <?php if ( $serving_size ) : ?>
         <div class="pxr-custom-nutrition-label__serving-size pxr:flex pxr:justify-between pxr:text-sm pxr:font-bold pxr:pb-1"
-             style="border-bottom: 8px solid #000;">
+             style="border-bottom: 8px solid currentColor;">
             <span><?php esc_html_e( 'Serving size', 'plugixa-recipe' ); ?></span>
             <span><?php echo esc_html( $serving_size ); ?></span>
         </div>
     <?php else : ?>
-        <div style="border-bottom: 8px solid #000;" class="pxr:pb-1"></div>
+        <div style="border-bottom: 8px solid currentColor;" class="pxr:pb-1"></div>
     <?php endif; ?>
 
     <!-- Calories -->
     <?php if ( $calories !== null ) : ?>
         <div class="pxr-custom-nutrition-label__calories pxr:flex pxr:justify-between pxr:items-end pxr:py-1"
-             style="border-bottom: 4px solid #000;">
+             style="border-bottom: 4px solid currentColor;">
             <div>
                 <span class="pxr:block pxr:text-sm pxr:font-bold"><?php esc_html_e( 'Calories', 'plugixa-recipe' ); ?></span>
                 <span class="pxr:block pxr:text-3xl pxr:font-extrabold pxr:leading-none">
@@ -122,7 +122,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
 
     <!-- Daily Value Header -->
     <div class="pxr-custom-nutrition-label__dv-header pxr:text-right pxr:text-xs pxr:font-bold pxr:py-0.5"
-         style="border-bottom: 1px solid #000;">
+         style="border-bottom: 1px solid currentColor;">
         <?php esc_html_e( '% Daily Value*', 'plugixa-recipe' ); ?>
     </div>
 
@@ -133,7 +133,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $total_fat, $daily_values['total_fat'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><strong><?php esc_html_e( 'Total Fat', 'plugixa-recipe' ); ?></strong> <?php echo esc_html( $total_fat ); ?>g</span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -145,7 +145,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $saturated_fat, $daily_values['saturated_fat'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr-custom-nutrition-label__row--indent pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm pxr:pl-4"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><?php esc_html_e( 'Saturated Fat', 'plugixa-recipe' ); ?> <?php echo esc_html( $saturated_fat ); ?>g</span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -155,7 +155,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
 
         <?php if ( $trans_fat !== null ) : ?>
             <div class="pxr-custom-nutrition-label__row pxr-custom-nutrition-label__row--indent pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm pxr:pl-4"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><em><?php esc_html_e( 'Trans', 'plugixa-recipe' ); ?></em> <?php esc_html_e( 'Fat', 'plugixa-recipe' ); ?> <?php echo esc_html( $trans_fat ); ?>g</span>
                 <span></span>
             </div>
@@ -165,7 +165,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $cholesterol, $daily_values['cholesterol'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><strong><?php esc_html_e( 'Cholesterol', 'plugixa-recipe' ); ?></strong> <?php echo esc_html( $cholesterol ); ?>mg</span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -177,7 +177,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $sodium, $daily_values['sodium'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><strong><?php esc_html_e( 'Sodium', 'plugixa-recipe' ); ?></strong> <?php echo esc_html( $sodium ); ?>mg</span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -189,7 +189,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $total_carbohydrate, $daily_values['total_carbohydrate'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><strong><?php esc_html_e( 'Total Carbohydrate', 'plugixa-recipe' ); ?></strong> <?php echo esc_html( $total_carbohydrate ); ?>g</span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -201,7 +201,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $dietary_fiber, $daily_values['dietary_fiber'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr-custom-nutrition-label__row--indent pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm pxr:pl-4"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><?php esc_html_e( 'Dietary Fiber', 'plugixa-recipe' ); ?> <?php echo esc_html( $dietary_fiber ); ?>g</span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -211,7 +211,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
 
         <?php if ( $total_sugars !== null ) : ?>
             <div class="pxr-custom-nutrition-label__row pxr-custom-nutrition-label__row--indent pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm pxr:pl-4"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><?php esc_html_e( 'Total Sugars', 'plugixa-recipe' ); ?> <?php echo esc_html( $total_sugars ); ?>g</span>
                 <span></span>
             </div>
@@ -221,7 +221,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $added_sugars, $daily_values['added_sugars'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr-custom-nutrition-label__row--indent-2 pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm pxr:pl-8"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><?php esc_html_e( 'Includes', 'plugixa-recipe' ); ?> <?php echo esc_html( $added_sugars ); ?>g <?php esc_html_e( 'Added Sugars', 'plugixa-recipe' ); ?></span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -231,7 +231,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
 
         <?php if ( $protein !== null ) : ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 8px solid #000;">
+                 style="border-bottom: 8px solid currentColor;">
                 <span><strong><?php esc_html_e( 'Protein', 'plugixa-recipe' ); ?></strong> <?php echo esc_html( $protein ); ?>g</span>
                 <span></span>
             </div>
@@ -243,7 +243,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $vitamin_d, $daily_values['vitamin_d'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><?php esc_html_e( 'Vitamin D', 'plugixa-recipe' ); ?> <?php echo esc_html( $vitamin_d ); ?>mcg</span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -255,7 +255,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $calcium, $daily_values['calcium'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><?php esc_html_e( 'Calcium', 'plugixa-recipe' ); ?> <?php echo esc_html( $calcium ); ?>mg</span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -267,7 +267,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $iron, $daily_values['iron'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><?php esc_html_e( 'Iron', 'plugixa-recipe' ); ?> <?php echo esc_html( $iron ); ?>mg</span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -279,7 +279,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
             $dv_pct = plugixa_recipe_daily_value_pct( $potassium, $daily_values['potassium'] );
         ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><?php esc_html_e( 'Potassium', 'plugixa-recipe' ); ?> <?php echo esc_html( $potassium ); ?>mg</span>
                 <?php if ( $dv_pct !== null ) : ?>
                     <span class="pxr:font-bold"><?php echo esc_html( $dv_pct ); ?>%</span>
@@ -289,7 +289,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
 
         <?php if ( $vitamin_a !== null ) : ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><?php esc_html_e( 'Vitamin A', 'plugixa-recipe' ); ?></span>
                 <span class="pxr:font-bold"><?php echo esc_html( $vitamin_a ); ?>%</span>
             </div>
@@ -297,7 +297,7 @@ if ( ! function_exists( 'plugixa_recipe_daily_value_pct' ) ) {
 
         <?php if ( $vitamin_c !== null ) : ?>
             <div class="pxr-custom-nutrition-label__row pxr:flex pxr:justify-between pxr:py-0.5 pxr:text-sm"
-                 style="border-bottom: 1px solid #000;">
+                 style="border-bottom: 1px solid currentColor;">
                 <span><?php esc_html_e( 'Vitamin C', 'plugixa-recipe' ); ?></span>
                 <span class="pxr:font-bold"><?php echo esc_html( $vitamin_c ); ?>%</span>
             </div>

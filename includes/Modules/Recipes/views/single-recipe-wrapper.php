@@ -29,6 +29,7 @@ $recipe        = $data['recipe'];
 $view_config   = $data['view_config'];
 $css_vars_style = $data['css_vars_style'];
 $unique_id     = $data['unique_id'];
+$dark_mode_state = $data['dark_mode_state'] ?? 'disabled';
 
 if ( wp_is_block_theme() ) {
     // Buffer block template parts BEFORE <head>, exactly like template-canvas.php.

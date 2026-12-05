@@ -176,6 +176,7 @@ return array(
     'PlugixaRecipe\\Modules\\Views\\Repositories\\ViewRepository' => $baseDir . '/includes/Modules/Views/Repositories/ViewRepository.php',
     'PlugixaRecipe\\Modules\\Views\\Schema' => $baseDir . '/includes/Modules/Views/Schema.php',
     'PlugixaRecipe\\Modules\\Views\\Services\\CssVars' => $baseDir . '/includes/Modules/Views/Services/CssVars.php',
+    'PlugixaRecipe\\Modules\\Views\\Services\\DarkMode' => $baseDir . '/includes/Modules/Views/Services/DarkMode.php',
     'PlugixaRecipe\\Modules\\Views\\Services\\ViewConfig' => $baseDir . '/includes/Modules/Views/Services/ViewConfig.php',
     'PlugixaRecipe\\Modules\\Views\\Services\\ViewService' => $baseDir . '/includes/Modules/Views/Services/ViewService.php',
     'PlugixaRecipe\\Modules\\Views\\Strings' => $baseDir . '/includes/Modules/Views/Strings.php',

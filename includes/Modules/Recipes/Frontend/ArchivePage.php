@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 use PlugixaRecipe\Core\Frontend\Templates;
 use PlugixaRecipe\Modules\Recipes\RenderedRecipes;
 use PlugixaRecipe\Modules\Recipes\Repositories\ArchivePageRepository;
+use PlugixaRecipe\Modules\Views\Services\CssVars;
+use PlugixaRecipe\Modules\Views\Services\DarkMode;
 
 /**
  * ArchivePage Class — Handles category and cuisine archive pages.
@@ -304,6 +306,13 @@ class ArchivePage {
         $total_pages = max( 1, (int) ceil( $total / $per_page ) );
         $recipes     = $this->repository->published_page( $type, (int) $taxonomy->id, $page, $per_page );
 
+        // Colours and light / dark come from the site's default view, as on the recipe page.
+        $default_view = ( new SingleView() )->config();
+        $dark_state   = DarkMode::state( $default_view );
+        if ( DarkMode::AUTO === $dark_state ) {
+            \PlugixaRecipe\Core\Frontend\Assets::auto_dark_mode();
+        }
+
         $enriched = [];
         foreach ( $recipes as $recipe ) {
             $enriched[] = $this->enrich_recipe_for_archive( (array) $recipe );
@@ -319,6 +328,8 @@ class ArchivePage {
             'per_page'     => $per_page,
             'archive_base' => plugixa_recipe_url_slug( $type === 'cuisine' ? 'cuisine' : 'category' ),
             'view_config'  => $this->get_default_view_config(),
+            'css_vars_style'  => ( new CssVars() )->build_css_vars( $default_view, [], $dark_state ),
+            'dark_mode_state' => $dark_state,
         ];
     }
 

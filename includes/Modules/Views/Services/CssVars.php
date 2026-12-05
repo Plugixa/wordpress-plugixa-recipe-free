@@ -57,18 +57,18 @@ final class CssVars {
         'categories'     => [
             'backgroundColor'       => '#374151',
             'textColor'             => '#e5e7eb',
-            'activeBackgroundColor' => '#3b82f6',
+            'activeBackgroundColor' => '#2563eb',
             'activeTextColor'       => '#ffffff',
             'borderColor'           => '#4b5563',
         ],
         'pagination'     => [
             'numbers'        => [
                 'bg' => '#1e1e2e', 'text' => '#e5e7eb', 'border' => '#374151',
-                'activeBg' => '#3b82f6', 'activeText' => '#ffffff', 'activeBorder' => '#3b82f6',
+                'activeBg' => '#2563eb', 'activeText' => '#ffffff', 'activeBorder' => '#2563eb',
             ],
             'loadMore'       => [
-                'bg' => '#3b82f6', 'text' => '#ffffff', 'border' => '#3b82f6',
-                'hoverBg' => '#2563eb', 'hoverText' => '#ffffff', 'hoverBorder' => '#2563eb',
+                'bg' => '#2563eb', 'text' => '#ffffff', 'border' => '#2563eb',
+                'hoverBg' => '#1d4ed8', 'hoverText' => '#ffffff', 'hoverBorder' => '#1d4ed8',
             ],
             'infiniteScroll' => ['spinnerColor' => '#3b82f6', 'textColor' => '#9ca3af'],
         ],

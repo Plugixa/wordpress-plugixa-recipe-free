@@ -14,6 +14,10 @@ defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- template-scope render variables shared with single-recipe.php, not global-namespace pollution.
 
+// Light, dark or the visitor's device (Views\Services\DarkMode), decided by whoever drew the page.
+$dark_mode_state   = isset( $dark_mode_state ) ? (string) $dark_mode_state : 'disabled';
+$dark_root_class   = 'enabled' === $dark_mode_state ? 'pxr-dark' : '';
+
 // Recipe data extraction.
 $recipe_id         = isset( $recipe->id ) ? absint( $recipe->id ) : 0;
 $recipe_title             = isset( $recipe->title ) ? $recipe->title : '';

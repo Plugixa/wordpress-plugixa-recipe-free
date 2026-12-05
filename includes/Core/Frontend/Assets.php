@@ -43,8 +43,11 @@ final class Assets {
             $swiper_js = PLUGIXA_RECIPE_PATH . 'assets/frontend/vendor/swiper/swiper-bundle.min.js';
 
             if (file_exists($swiper_css)) {
+                // Our own handle: Elementor registers 'swiper' for its Swiper 8, and WordPress
+                // keeps the first registration, so on an Elementor site the slider got Swiper 8's
+                // script and stylesheet (two arrows drawn on each button, no icon of ours).
                 wp_enqueue_style(
-                    'swiper',
+                    'plugixa-recipe-swiper',
                     PLUGIXA_RECIPE_URL . 'assets/frontend/vendor/swiper/swiper-bundle.min.css',
                     [],
                     '14.3.0'
@@ -53,12 +56,15 @@ final class Assets {
 
             if (file_exists($swiper_js)) {
                 wp_enqueue_script(
-                    'swiper',
+                    'plugixa-recipe-swiper',
                     PLUGIXA_RECIPE_URL . 'assets/frontend/vendor/swiper/swiper-bundle.min.js',
                     [],
                     '14.3.0',
                     true
                 );
+                // Another copy (Elementor's) may set window.Swiper later on the same page: keep
+                // the one recipes.js was written for.
+                wp_add_inline_script('plugixa-recipe-swiper', 'window.PlugixaRecipeSwiper = window.Swiper;');
             }
         }
 
@@ -83,16 +89,13 @@ final class Assets {
             wp_enqueue_script(
                 'plugixa-recipe-frontend',
                 PLUGIXA_RECIPE_URL . 'assets/frontend/js/recipes.js',
-                $layout_style === 'slider' ? ['swiper'] : [],
+                $layout_style === 'slider' ? ['plugixa-recipe-swiper'] : [],
                 PLUGIXA_RECIPE_VERSION,
                 true
             );
 
             self::localize_config();
         }
-
-        // Auto dark mode: toggle pxr-dark class based on OS preference
-        wp_add_inline_script('plugixa-recipe-frontend', '(function(){var e=document.querySelectorAll("[data-pxr-dark-mode=auto]");if(!e.length)return;var m=window.matchMedia("(prefers-color-scheme:dark)");function t(q){e.forEach(function(el){el.classList.toggle("pxr-dark",q.matches)})}t(m);m.addEventListener("change",t)})();');
 
         self::$listing_enqueued = true;
     }
@@ -152,6 +155,26 @@ final class Assets {
     /**
      * Enqueue frontend CSS (shared with main shortcode CSS).
      */
+    /**
+     * In "follow device" mode (`data-pxr-dark-mode="auto"`), puts `pxr-dark` on the element
+     * while the device asks for dark. The colours themselves switch in CSS without it (the
+     * page carries both palettes); the class is for the rules that name `.pxr-dark`, and for
+     * the tooltips recipes.js copies it to. Once per page; a compile-time constant.
+     */
+    public static function auto_dark_mode(): void {
+        // Its own handle (no file), not recipes.js: the submission form and the account
+        // pages draw recipe parts without loading recipes.js.
+        $handle = 'plugixa-recipe-dark-mode';
+        if (wp_script_is($handle, 'enqueued')) {
+            return;
+        }
+        if (!wp_script_is($handle, 'registered')) {
+            wp_register_script($handle, false, [], PLUGIXA_RECIPE_VERSION, true);
+            wp_add_inline_script($handle, '(function(){var e=document.querySelectorAll("[data-pxr-dark-mode=auto]");if(!e.length)return;var m=window.matchMedia("(prefers-color-scheme:dark)");function t(q){e.forEach(function(el){el.classList.toggle("pxr-dark",q.matches)})}t(m);m.addEventListener("change",t)})();');
+        }
+        wp_enqueue_script($handle);
+    }
+
     public static function widgets(): void {
         if ( self::$widgets_enqueued ) {
             return;

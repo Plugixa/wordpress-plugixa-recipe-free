@@ -262,11 +262,11 @@ final class ViewConfig {
             $config['darkMode']['pagination'] = [
                 'numbers' => [
                     'bg' => '#1e1e2e', 'text' => '#e5e7eb', 'border' => '#374151',
-                    'activeBg' => '#3b82f6', 'activeText' => '#ffffff', 'activeBorder' => '#3b82f6',
+                    'activeBg' => '#2563eb', 'activeText' => '#ffffff', 'activeBorder' => '#2563eb',
                 ],
                 'loadMore' => [
-                    'bg' => '#3b82f6', 'text' => '#ffffff', 'border' => '#3b82f6',
-                    'hoverBg' => '#2563eb', 'hoverText' => '#ffffff', 'hoverBorder' => '#2563eb',
+                    'bg' => '#2563eb', 'text' => '#ffffff', 'border' => '#2563eb',
+                    'hoverBg' => '#1d4ed8', 'hoverText' => '#ffffff', 'hoverBorder' => '#1d4ed8',
                 ],
                 'infiniteScroll' => ['spinnerColor' => '#3b82f6', 'textColor' => '#9ca3af'],
             ];
@@ -337,15 +337,6 @@ final class ViewConfig {
      * @return string 'enabled', 'auto', or 'disabled'
      */
     public function resolve_dark_mode_state($value): string {
-        if ($value === true || $value === 'enabled' || $value === 1 || $value === '1') {
-            return 'enabled';
-        }
-        if ($value === 'auto') {
-            return 'auto';
-        }
-        if (is_string($value) && in_array(strtolower($value), ['true', 'on', 'yes'], true)) {
-            return 'enabled';
-        }
-        return 'disabled';
+        return DarkMode::read($value);
     }
 }

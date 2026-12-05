@@ -75,7 +75,7 @@
 
 					el( SelectControl, {
 						label: __( 'Saved shortcode', 'plugixa-recipe' ),
-						help: __( 'Pick a saved shortcode to use its full configuration. Overrides the settings below.', 'plugixa-recipe' ),
+						help: __( 'Pick a saved shortcode to show it exactly as it was saved, or leave it empty and choose below.', 'plugixa-recipe' ),
 						value: String( a.shortcodeId || 0 ),
 						options: shortcodeOptions.map( function ( o ) {
 							return { label: o.label, value: String( o.value ) };
@@ -84,7 +84,14 @@
 						__nextHasNoMarginBottom: true
 					} ),
 
-					el( SelectControl, {
+					// A saved shortcode brings its own View, categories and count (render_callback
+					// draws it as saved), so the block's own controls would change nothing.
+					a.shortcodeId
+						? el( 'p', { key: 'saved-note', className: 'components-base-control__help' },
+							__( 'This shortcode keeps its own View, categories and number of recipes. Change them under Plugixa Recipe > Shortcodes.', 'plugixa-recipe' ) )
+						: null,
+
+					a.shortcodeId ? null : el( SelectControl, {
 						label: __( 'View', 'plugixa-recipe' ),
 						help: __( 'The saved View that controls layout, colours and typography.', 'plugixa-recipe' ),
 						value: String( a.viewId || 0 ),
@@ -95,7 +102,7 @@
 						__nextHasNoMarginBottom: true
 					} ),
 
-					categoryOptions.length
+					! a.shortcodeId && categoryOptions.length
 						? el( SelectControl, {
 							label: __( 'Categories', 'plugixa-recipe' ),
 							help: __( 'Leave empty to show every category. Hold Ctrl/Cmd to pick several.', 'plugixa-recipe' ),
@@ -109,7 +116,7 @@
 						} )
 						: null,
 
-					el( RangeControl, {
+					a.shortcodeId ? null : el( RangeControl, {
 						label: __( 'Number of recipes', 'plugixa-recipe' ),
 						value: a.limit || 12,
 						onChange: function ( v ) { set( { limit: parseInt( v, 10 ) || 12 } ); },

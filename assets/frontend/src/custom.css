@@ -218,7 +218,9 @@
     gap: 6px;
     font-size: 14px;
     font-weight: 600;
-    color: var(--pxr-star-color, #f59e0b);
+    /* The star colour is made for stars: as small text on a card it reads at 2.2:1. A darker
+       shade of the same colour keeps the accent and reads at 6:1. */
+    color: color-mix(in srgb, var(--pxr-star-color, #f59e0b) 55%, #000000);
     text-decoration: none;
     white-space: nowrap;
     transition: color 0.2s ease, gap 0.2s ease;
@@ -1010,10 +1012,19 @@
 }
 
 /* ─── Slider Layout (Swiper 12) ──────────────── */
+/* The arrows live in this gutter, beside the clipped .swiper, so neither one
+   ever covers a card. The gutter is the arrow's width plus its side offset. */
 .pxr-custom-slider-container {
+    --swiper-navigation-size: 40px;
+    --swiper-navigation-sides-offset: 4px;
     position: relative;
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 3.25rem;
+    padding-right: 3.25rem;
+}
+
+/* Centre the arrows on the cards, not on cards + pagination below them. */
+.pxr-custom-slider-container:has(.swiper-pagination) {
+    --swiper-navigation-top-offset: calc(50% - 15px);
 }
 
 .pxr-custom-slider__card {
@@ -1025,9 +1036,65 @@
     box-shadow: var(--pxr-box-shadow, 0 1px 3px rgba(0, 0, 0, 0.06));
 }
 
+/* A slider Swiper has not started: in a block or page-builder editor (no script runs on a
+   server-rendered preview) and on the page until recipes.js has run. Without this every card
+   stood full width, one under another. Now the first cards sit side by side, as many as the
+   View shows per screen (Swiper's own breakpoints, 640 and 1024), and the controls that do
+   nothing yet stay hidden. Swiper adds .swiper-initialized, and these rules step aside. */
+.pxr-custom-slider:not(.swiper-initialized) {
+    --pxr-slides: var(--pxr-slides-mobile, 1);
+    overflow: hidden;
+}
+.pxr-custom-slider[data-pxr-slides-mobile="2"] { --pxr-slides-mobile: 2; }
+@media (min-width: 640px) {
+    .pxr-custom-slider:not(.swiper-initialized) { --pxr-slides: var(--pxr-slides-tablet, 2); }
+    .pxr-custom-slider[data-pxr-slides-tablet="1"] { --pxr-slides-tablet: 1; }
+    .pxr-custom-slider[data-pxr-slides-tablet="3"] { --pxr-slides-tablet: 3; }
+}
+@media (min-width: 1024px) {
+    .pxr-custom-slider:not(.swiper-initialized) { --pxr-slides: var(--pxr-slides-desktop, 3); }
+    .pxr-custom-slider[data-pxr-slides-desktop="1"] { --pxr-slides-desktop: 1; }
+    .pxr-custom-slider[data-pxr-slides-desktop="2"] { --pxr-slides-desktop: 2; }
+    .pxr-custom-slider[data-pxr-slides-desktop="4"] { --pxr-slides-desktop: 4; }
+    .pxr-custom-slider[data-pxr-slides-desktop="5"] { --pxr-slides-desktop: 5; }
+    .pxr-custom-slider[data-pxr-slides-desktop="6"] { --pxr-slides-desktop: 6; }
+}
+.pxr-custom-slider:not(.swiper-initialized) .swiper-wrapper {
+    display: flex;
+    gap: 24px;
+}
+.pxr-custom-slider:not(.swiper-initialized) .swiper-slide {
+    flex: 0 0 calc((100% - (var(--pxr-slides) - 1) * 24px) / var(--pxr-slides));
+    min-width: 0;
+}
+.pxr-custom-slider:not(.swiper-initialized) .swiper-pagination,
+.pxr-custom-slider-container:not(:has(.swiper-initialized)) .swiper-button-prev,
+.pxr-custom-slider-container:not(:has(.swiper-initialized)) .swiper-button-next {
+    visibility: hidden;
+}
+
+/* Every card as tall as the tallest one. Swiper's own sheets give a slide height: 100% of a
+   wrapper with no set height, which stretched on one page and not on another (an Elementor
+   page drew cards of four heights over a gap the off-screen tallest card left). */
+.pxr-custom-slider .swiper-wrapper {
+    height: auto;
+    align-items: stretch;
+}
+.pxr-custom-slider .swiper-slide {
+    height: auto;
+}
+
+/* Swiper 8's stylesheet (Elementor loads it for its own carousels) draws a chevron with
+   ::after on every .swiper-button-*. Ours draws an SVG, so the second arrow is switched off. */
+.pxr-custom-slider-container .swiper-button-prev::after,
+.pxr-custom-slider-container .swiper-button-next::after {
+    content: none;
+    display: none;
+}
+
 /* Navigation arrows — custom circular design */
-.pxr-custom-slider .swiper-button-prev,
-.pxr-custom-slider .swiper-button-next {
+.pxr-custom-slider-container .swiper-button-prev,
+.pxr-custom-slider-container .swiper-button-next {
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -1038,24 +1105,24 @@
     transition: all 0.2s ease;
 }
 
-.pxr-custom-slider .swiper-button-prev svg,
-.pxr-custom-slider .swiper-button-next svg {
+.pxr-custom-slider-container .swiper-button-prev svg,
+.pxr-custom-slider-container .swiper-button-next svg {
     width: 10px;
     height: 10px;
 }
 
-.pxr-custom-slider .swiper-button-prev:hover,
-.pxr-custom-slider .swiper-button-next:hover {
+.pxr-custom-slider-container .swiper-button-prev:hover,
+.pxr-custom-slider-container .swiper-button-next:hover {
     background: var(--pxr-title-color, #1a1a2e);
     color: #ffffff;
     border-color: var(--pxr-title-color, #1a1a2e);
 }
 
-.pxr-custom-slider .swiper-button-prev {
+.pxr-custom-slider-container .swiper-button-prev {
     left: 4px;
 }
 
-.pxr-custom-slider .swiper-button-next {
+.pxr-custom-slider-container .swiper-button-next {
     right: 4px;
 }
 
@@ -1132,8 +1199,9 @@
 
 @media (min-width: 1024px) {
     .pxr-custom-single__hero-grid {
-        grid-template-columns: 5fr 7fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 2.5rem;
+        align-items: start;
     }
 }
 
@@ -1143,11 +1211,57 @@
     border-radius: 12px;
 }
 
+/* Cooking: ingredients in a column that stays in view beside the method (phone: stacked,
+   ingredients first). The ingredients used to share the photo's row, and a long list left a
+   tall empty block under the photo. Grid and sticky are here, not utilities, so the embed's
+   container query below can put it back to one column. */
+.pxr-custom-single__cook {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 2.5rem;
+    align-items: start;
+}
+
+.pxr-custom-single__cook-aside,
+.pxr-custom-single__cook-main {
+    min-width: 0;
+}
+
+.pxr-custom-single__cook-aside {
+    margin-bottom: 2rem;
+}
+
 @media (min-width: 1024px) {
-    .pxr-custom-single__hero-image-col {
+    .pxr-custom-single__cook {
+        grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    }
+
+    .pxr-custom-single__cook-aside {
         position: sticky;
-        top: 1rem;
-        align-self: start;
+        top: calc(var(--wp-admin--admin-bar--height, 0px) + 1.5rem);
+        max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px) - 3rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    /* With the nutrition label under the ingredients the column is about as tall as the
+       method: a sticky column that tall would scroll inside itself, so it scrolls with the page. */
+    .pxr-custom-single__cook-aside:has(.pxr-custom-single__nutrition) {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+}
+
+/* Phone (one column): the label is in the ingredients column, but a cook wants the method
+   right after the ingredients. The column's children join the grid and the label goes last. */
+@media (max-width: 1023.98px) {
+    .pxr-custom-single__cook:has(> .pxr-custom-single__cook-aside > .pxr-custom-single__nutrition) > .pxr-custom-single__cook-aside {
+        display: contents;
+    }
+
+    .pxr-custom-single__cook > .pxr-custom-single__cook-aside > .pxr-custom-single__nutrition {
+        order: 1;
     }
 }
 
@@ -1166,7 +1280,7 @@
 
 @media (min-width: 1024px) {
     .pxr-custom-single__hero-img {
-        aspect-ratio: 4/5;
+        aspect-ratio: 4/3;
     }
 }
 
@@ -1237,7 +1351,9 @@
     padding: 3px 12px;
     border-radius: 100px;
     background: var(--pxr-star-color, #f59e0b);
-    color: #ffffff;
+    /* White on the star colour reads at 2.2:1; a deep shade of the same colour reads at 6.6:1,
+       also where the badge sits on a photo. */
+    color: color-mix(in srgb, var(--pxr-star-color, #f59e0b) 25%, #000000);
     text-transform: uppercase;
     letter-spacing: 0.03em;
 }
@@ -1966,14 +2082,16 @@
     margin: 0 0 1.5em;
 }
 
+/* The title colour with the card colour on it: a pair, so it inverts with the palette (on a
+   dark card a fixed #1f2937 button vanished). Outside a palette the fallbacks are the old look. */
 .pxr-jump__link {
     display: inline-block;
-    padding: 8px 16px;
-    border: 1px solid #1f2937;
-    border-radius: 8px;
-    background: #1f2937;
-    color: #ffffff;
-    font-size: 14px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--pxr-title-color, #1f2937);
+    border-radius: 0.5rem;
+    background: var(--pxr-title-color, #1f2937);
+    color: var(--pxr-card-bg, #ffffff);
+    font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.4;
     text-decoration: none;
@@ -1981,8 +2099,8 @@
 
 .pxr-jump__link:hover,
 .pxr-jump__link:focus {
-    background: #111827;
-    color: #ffffff;
+    opacity: 0.88;
+    color: var(--pxr-card-bg, #ffffff);
 }
 
 .pxr-jump__link--plain {
@@ -2037,6 +2155,24 @@
         position: static;
     }
 
+    .pxr-embed .pxr-custom-single__cook {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pxr-embed .pxr-custom-single__cook-aside {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .pxr-embed .pxr-custom-single__cook:has(> .pxr-custom-single__cook-aside > .pxr-custom-single__nutrition) > .pxr-custom-single__cook-aside {
+        display: contents;
+    }
+
+    .pxr-embed .pxr-custom-single__cook > .pxr-custom-single__cook-aside > .pxr-custom-single__nutrition {
+        order: 1;
+    }
+
     .pxr-embed .pxr-custom-single__hero-img {
         aspect-ratio: 16/9;
     }
@@ -2044,21 +2180,25 @@
 
 .pxr-roundup {
     display: grid;
-    gap: 24px;
-    margin: 0 0 1.5em;
+    gap: 1.25rem;
+    margin: 0 0 1.5rem;
     padding: 0;
     list-style: none;
+    color: var(--pxr-text-color, #374151);
 }
 
+/* Colours from the palette alone: this path loads no script, so in auto mode nothing adds
+   .pxr-dark and only the printed variables can turn it dark. */
 .pxr-roundup__item {
     display: grid;
-    grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
-    gap: 20px;
+    grid-template-columns: minmax(0, 11.25rem) minmax(0, 1fr);
+    gap: 1.25rem;
     align-items: start;
     margin: 0;
-    padding: 16px;
+    padding: 1rem;
+    background: var(--pxr-card-bg, #ffffff);
     border: 1px solid var(--pxr-border-color, #e5e7eb);
-    border-radius: 12px;
+    border-radius: var(--pxr-border-radius, 12px);
 }
 
 .pxr-roundup__image img {
@@ -2070,9 +2210,10 @@
 }
 
 .pxr-roundup__title {
-    margin: 0 0 6px;
-    font-size: 20px;
+    margin: 0 0 0.375rem;
+    font-size: 1.25rem;
     line-height: 1.3;
+    color: var(--pxr-title-color, #1a1a2e);
 }
 
 .pxr-roundup__title a {
@@ -2085,13 +2226,13 @@
 }
 
 .pxr-roundup__meta {
-    margin: 0 0 8px;
-    font-size: 13px;
-    opacity: 0.7;
+    margin: 0 0 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--pxr-meta-color, #6b7280);
 }
 
 .pxr-roundup__summary {
-    margin: 0 0 12px;
+    margin: 0 0 0.75rem;
 }
 
 @media (max-width: 600px) {
@@ -2106,10 +2247,23 @@
     max-width: var(--wp--style--global--content-size, 100%) !important;
     margin-left: auto;
     margin-right: auto;
+    color: var(--pxr-text-color, inherit);
 }
 
 .pxr-account-tabs .pxr-recipes-wrapper.pxr-account {
     max-width: none !important;
+}
+
+/* Following the device, the page itself turns dark: a listing or an account page then sits on
+   it as text does, without the dark container panel (a second frame inside the theme's own box). "Always
+   dark" keeps the panel, because there the page around it may be light. */
+.pxr-recipes-wrapper[data-pxr-dark-mode="auto"],
+.pxr-recipes-wrapper.pxr-dark[data-pxr-dark-mode="auto"],
+.pxr-account-tabs .pxr-recipes-wrapper.pxr-account {
+    background: transparent;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-radius: 0;
 }
 
 .pxr-account[hidden],
@@ -2149,7 +2303,7 @@
     border: 1px solid var(--pxr-border-color, #e5e7eb);
     border-radius: 12px;
     overflow: hidden;
-    background: #ffffff;
+    background: var(--pxr-card-bg, #ffffff);
 }
 
 .pxr-account__image img {
@@ -2212,7 +2366,7 @@
     gap: 12px;
     margin: 0;
     padding: 10px 14px;
-    background: #ffffff;
+    background: var(--pxr-card-bg, #ffffff);
 }
 
 .pxr-account__row + .pxr-account__row,
@@ -2253,6 +2407,20 @@
     gap: 4px;
     margin: 0 0 20px;
     border-bottom: 1px solid var(--pxr-border-color, #e5e7eb);
+}
+
+/* The sign-in link under the shopping list: the list's own text colour, underlined. The theme's
+   link colour (often a brand red) is hard to read on a dark card. */
+.pxr-shopping__login,
+.pxr-review-form__login {
+    color: var(--pxr-title-color, inherit);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.pxr-custom-single__rating-empty-text {
+    color: var(--pxr-meta-color, #6b7280);
 }
 
 .pxr-account-tabs__tab {
@@ -2310,7 +2478,7 @@
     padding: 6px 10px;
     border: 1px solid var(--pxr-border-color, #d1d5db);
     border-radius: 8px;
-    background: #ffffff;
+    background: var(--pxr-card-bg, #ffffff);
     color: inherit;
     font: inherit;
     font-weight: 400;
@@ -2602,36 +2770,39 @@
 }
 
 /* ── Single Page Dark Mode ─────────────────────── */
+/* Neutral colours read the palette the page carries (the view's own dark colours, or
+   CssVars::DARK_PALETTE), so an owner's dark palette is not painted over. Only accents
+   (amber, tip, success, error) are fixed. */
 .pxr-dark .pxr-custom-single {
-    color: #e5e7eb;
+    color: var(--pxr-text-color, #e5e7eb);
 }
 
 .pxr-dark .pxr-custom-single__title,
 .pxr-dark .pxr-custom-single__section-title {
-    color: #f9fafb;
+    color: var(--pxr-title-color, #f9fafb);
 }
 
 .pxr-dark .pxr-custom-single__section-title {
-    border-bottom-color: #374151;
+    border-bottom-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__info-bar {
-    background: #252538;
-    border-color: #374151;
+    background: var(--pxr-card-bg, #252538);
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__info-item + .pxr-custom-single__info-item {
-    border-left-color: #374151;
+    border-left-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__info-icon {
-    background: #f9fafb;
-    color: #1e1e2e;
+    background: var(--pxr-title-color, #f9fafb);
+    color: var(--pxr-card-bg, #1e1e2e);
 }
 
 .pxr-dark .pxr-custom-single__info-grid {
-    background: #252538;
-    border-color: #374151;
+    background: var(--pxr-card-bg, #252538);
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__info-grid-icon {
@@ -2644,15 +2815,15 @@
 }
 
 .pxr-dark .pxr-custom-btn {
-    background: #252538;
-    border-color: #374151;
-    color: #e5e7eb;
+    background: var(--pxr-card-bg, #252538);
+    border-color: var(--pxr-border-color, #374151);
+    color: var(--pxr-text-color, #e5e7eb);
 }
 
 .pxr-dark .pxr-custom-btn:hover {
-    background: #f9fafb;
-    color: #1e1e2e;
-    border-color: #f9fafb;
+    background: var(--pxr-title-color, #f9fafb);
+    color: var(--pxr-card-bg, #1e1e2e);
+    border-color: var(--pxr-title-color, #f9fafb);
 }
 
 .pxr-dark .pxr-custom-btn--favorited {
@@ -2667,88 +2838,88 @@
 }
 
 .pxr-dark .pxr-custom-btn--primary {
-    background: #f9fafb;
-    color: #1e1e2e;
-    border-color: #f9fafb;
+    background: var(--pxr-title-color, #f9fafb);
+    color: var(--pxr-card-bg, #1e1e2e);
+    border-color: var(--pxr-title-color, #f9fafb);
 }
 
 .pxr-dark .pxr-custom-btn--primary:hover {
-    background: #e5e7eb;
-    color: #1e1e2e;
+    background: var(--pxr-text-color, #e5e7eb);
+    color: var(--pxr-card-bg, #1e1e2e);
 }
 
 .pxr-dark .pxr-custom-single__servings-adjuster {
-    background: #252538;
-    border-color: #374151;
+    background: var(--pxr-card-bg, #252538);
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-servings-btn {
-    background: #374151;
-    border-color: #4b5563;
-    color: #e5e7eb;
+    background: var(--pxr-border-color, #374151);
+    border-color: var(--pxr-border-color, #4b5563);
+    color: var(--pxr-text-color, #e5e7eb);
 }
 
 .pxr-dark .pxr-custom-servings-btn:hover {
-    background: #f9fafb;
-    color: #1e1e2e;
+    background: var(--pxr-title-color, #f9fafb);
+    color: var(--pxr-card-bg, #1e1e2e);
 }
 
 .pxr-dark .pxr-custom-servings-input {
-    background: #1e1e2e;
-    border-color: #374151;
-    color: #f9fafb;
+    background: var(--pxr-card-bg, #1e1e2e);
+    border-color: var(--pxr-border-color, #374151);
+    color: var(--pxr-title-color, #f9fafb);
 }
 
 .pxr-dark .pxr-custom-single__ingredients .pxr-custom-single__section {
-    background: #252538;
-    border-color: #374151;
+    background: var(--pxr-card-bg, #252538);
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__step-time,
 .pxr-dark .pxr-custom-single__equipment-item,
 .pxr-dark .pxr-custom-single__tag,
 .pxr-dark .pxr-custom-single__note {
-    background: #252538;
-    border-color: #374151;
+    background: var(--pxr-card-bg, #252538);
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__ingredient-optional {
-    border-color: #374151;
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-tools__btn,
 .pxr-dark .pxr-cook__close {
-    background: #252538;
-    border-color: #374151;
+    background: var(--pxr-card-bg, #252538);
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-tools__group {
-    border-color: #374151;
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-tools__btn[aria-pressed="true"],
 .pxr-dark .pxr-tools__btn--primary {
-    background: #f9fafb;
-    border-color: #f9fafb;
-    color: #1e1e2e;
+    background: var(--pxr-title-color, #f9fafb);
+    border-color: var(--pxr-title-color, #f9fafb);
+    color: var(--pxr-card-bg, #1e1e2e);
 }
 
 .pxr-dark .pxr-cook {
-    background: #1e1e2e;
-    color: #f9fafb;
+    background: var(--pxr-card-bg, #1e1e2e);
+    color: var(--pxr-title-color, #f9fafb);
 }
 
 .pxr-dark .pxr-cook__progress {
-    background: #374151;
+    background: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__step-number {
-    background: #f9fafb;
-    color: #1e1e2e;
+    background: var(--pxr-title-color, #f9fafb);
+    color: var(--pxr-card-bg, #1e1e2e);
 }
 
 .pxr-dark .pxr-custom-single__step {
-    border-bottom-color: #374151;
+    border-bottom-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__step-tip {
@@ -2758,44 +2929,44 @@
 }
 
 .pxr-dark .pxr-custom-share__dropdown {
-    background: #252538;
-    border-color: #374151;
+    background: var(--pxr-card-bg, #252538);
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-share__link {
-    color: #e5e7eb;
+    color: var(--pxr-text-color, #e5e7eb);
 }
 
 .pxr-dark .pxr-custom-share__link:hover {
-    background: #374151;
-    color: #f9fafb;
+    background: var(--pxr-border-color, #374151);
+    color: var(--pxr-title-color, #f9fafb);
 }
 
 .pxr-dark .pxr-custom-single__video-wrapper {
-    border-color: #374151;
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__gallery-item {
-    border-color: #374151;
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__rating-overview-box {
-    background: #252538;
-    border-color: #374151;
+    background: var(--pxr-card-bg, #252538);
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-single__rating-social-link {
-    background: #f9fafb;
-    color: #1e1e2e;
+    background: var(--pxr-title-color, #f9fafb);
+    color: var(--pxr-card-bg, #1e1e2e);
 }
 
 .pxr-dark .pxr-custom-single__rating-social-link:hover {
-    color: #1e1e2e;
+    color: var(--pxr-card-bg, #1e1e2e);
 }
 
 .pxr-dark .pxr-custom-review {
-    background: #252538;
-    border-color: #374151;
+    background: var(--pxr-card-bg, #252538);
+    border-color: var(--pxr-border-color, #374151);
 }
 
 .pxr-dark .pxr-custom-review-form__success {
@@ -2810,13 +2981,13 @@
 
 .pxr-dark .pxr-custom-input,
 .pxr-dark .pxr-custom-textarea {
-    background: #1e1e2e;
-    border-color: #374151;
-    color: #f9fafb;
+    background: var(--pxr-card-bg, #1e1e2e);
+    border-color: var(--pxr-border-color, #374151);
+    color: var(--pxr-title-color, #f9fafb);
 }
 
 .pxr-dark .pxr-custom-review-form__label {
-    color: #e5e7eb;
+    color: var(--pxr-text-color, #e5e7eb);
 }
 
 /* ─── Empty State ─────────────────────────────── */
@@ -2899,15 +3070,15 @@
     color: #d1d5db;
 }
 
-.pxr-dark .pxr-custom-slider .swiper-button-prev,
-.pxr-dark .pxr-custom-slider .swiper-button-next {
+.pxr-dark .pxr-custom-slider-container .swiper-button-prev,
+.pxr-dark .pxr-custom-slider-container .swiper-button-next {
     background: #1e1e2e;
     border-color: #374151;
     color: #e5e7eb;
 }
 
-.pxr-dark .pxr-custom-slider .swiper-button-prev:hover,
-.pxr-dark .pxr-custom-slider .swiper-button-next:hover {
+.pxr-dark .pxr-custom-slider-container .swiper-button-prev:hover,
+.pxr-dark .pxr-custom-slider-container .swiper-button-next:hover {
     background: #f9fafb;
     color: #1e1e2e;
 }
@@ -2970,24 +3141,26 @@
     }
 
     .pxr-custom-slider-container {
-        padding-left: 0.75rem;
-        padding-right: 0.75rem;
+        --swiper-navigation-size: 32px;
+        --swiper-navigation-sides-offset: 2px;
+        padding-left: 2.25rem;
+        padding-right: 2.25rem;
     }
 
-    .pxr-custom-slider .swiper-button-prev {
+    .pxr-custom-slider-container .swiper-button-prev {
         left: 2px;
         width: 32px;
         height: 32px;
     }
 
-    .pxr-custom-slider .swiper-button-next {
+    .pxr-custom-slider-container .swiper-button-next {
         right: 2px;
         width: 32px;
         height: 32px;
     }
 
-    .pxr-custom-slider .swiper-button-prev svg,
-    .pxr-custom-slider .swiper-button-next svg {
+    .pxr-custom-slider-container .swiper-button-prev svg,
+    .pxr-custom-slider-container .swiper-button-next svg {
         width: 8px;
         height: 8px;
     }
@@ -3225,10 +3398,11 @@
 }
 
 /* Grid style: as many cards across as fit, never fewer than two. */
+/* auto-fit, not auto-fill: the cards share the row instead of leaving empty tracks at its end. */
 .pxr-widget-taxonomy__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.75rem;
 }
 
 @container (max-width: 300px) {
@@ -3355,7 +3529,9 @@
     display: inline-block;
     font-size: 12px;
     font-weight: 600;
-    color: var(--pxr-title-hover-color, #e53e3e);
+    /* A deeper shade of the accent: the accent itself is a hover colour and reads at 4.1:1 as
+       small text on white (dark mode lightens it, below .pxr-archive__type-label). */
+    color: color-mix(in srgb, var(--pxr-title-hover-color, #e53e3e) 80%, #000000);
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 2px;
@@ -3520,7 +3696,8 @@
     grid-area: submit;
     min-height: 44px;
     padding: 10px 24px;
-    background: var(--pxr-title-hover-color, #e53e3e);
+    /* White on the accent itself reads at 4.1:1; on a deeper shade of it, 6:1. */
+    background: color-mix(in srgb, var(--pxr-title-hover-color, #e53e3e) 80%, #000000);
     color: #ffffff;
     border: none;
     border-radius: var(--pxr-border-radius, 8px);
@@ -3672,7 +3849,7 @@
     position: absolute;
     top: 12px;
     left: 0;
-    background: var(--pxr-title-hover-color, #e53e3e);
+    background: color-mix(in srgb, var(--pxr-title-hover-color, #e53e3e) 80%, #000000);
     color: #ffffff;
     font-size: 12px;
     font-weight: 700;
@@ -3684,6 +3861,34 @@
 
 .pxr-widget-rod__body {
     padding: 16px;
+}
+
+/* Measured, not the screen: in a sidebar the card stands; in a page column the photo goes
+   beside the words. Stacked at full width the photo was taller than the screen. */
+.pxr-widget-rod {
+    container-type: inline-size;
+}
+
+@container (min-width: 36rem) {
+    .pxr-widget-rod__card {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-items: center;
+    }
+
+    .pxr-widget-rod__image-link {
+        aspect-ratio: 4 / 3;
+        height: 100%;
+    }
+
+    .pxr-widget-rod__body {
+        padding: 1.5rem 2rem;
+    }
+
+    .pxr-widget-rod__title {
+        font-size: 1.5rem;
+        line-height: 1.25;
+    }
 }
 
 .pxr-widget-rod__title {
@@ -3771,8 +3976,14 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--pxr-title-hover-color, #e53e3e);
+    color: color-mix(in srgb, var(--pxr-title-hover-color, #e53e3e) 80%, #000000);
     margin-bottom: 4px;
+}
+
+/* Small accent text on a dark card: a lighter shade of the accent (5.4:1 instead of 4:1). */
+.pxr-dark .pxr-archive__type-label,
+.pxr-dark .pxr-widget-recipe-item__category {
+    color: color-mix(in srgb, var(--pxr-title-hover-color, #e53e3e) 75%, #ffffff);
 }
 
 .pxr-archive__title {
